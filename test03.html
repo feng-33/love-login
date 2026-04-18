@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>爱心登录</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", sans-serif;
+        }
+
+        body {
+            background: #1a1a1a;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 登录框 */
+        .login-box {
+            background: #222;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: #fff;
+        }
+
+        .login-box h2 {
+            margin-bottom: 20px;
+            color: #ff6b9d;
+        }
+
+        .login-box input {
+            width: 220px;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 6px;
+            outline: none;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .login-box button {
+            width: 220px;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            background: #ff6b9d;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-box button:hover {
+            background: #ff4a85;
+        }
+
+        #tip {
+            margin-top: 10px;
+            height: 20px;
+            color: #ff4444;
+        }
+
+        /* 爱心动画区域 */
+        .content {
+            display: none;
+            text-align: center;
+        }
+
+        .content h2 {
+            color: #ff6b9d;
+            margin-bottom: 30px;
+        }
+
+        /* 爱心样式 */
+        .heart {
+            width: 100px;
+            height: 90px;
+            position: relative;
+            margin: 50px auto;
+            animation: beat 1s infinite alternate;
+        }
+
+        .heart:before,
+        .heart:after {
+            content: '';
+            position: absolute;
+            top: 0;
+            width: 50px;
+            height: 80px;
+            background: #ff6b9d;
+            border-radius: 50px 50px 0 0;
+        }
+
+        .heart:before {
+            left: 50px;
+            transform: rotate(-45deg);
+            transform-origin: 0 100%;
+        }
+
+        .heart:after {
+            left: 0;
+            transform: rotate(45deg);
+            transform-origin: 100% 100%;
+        }
+
+        /* 心跳动画 */
+        @keyframes beat {
+            0% {
+                transform: scale(1);
+            }
+            100% {
+                transform: scale(1.2);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 登录界面 -->
+    <div class="login-box" id="login">
+        <h2>请登录</h2>
+        <input type="password" id="pwd" placeholder="请输入密码（四位）">
+        <button onclick="login()">登录</button>
+        <div id="tip"></div>
+    </div>
+
+    <!-- 登录成功内容 -->
+    <div class="content" id="content">
+        <h2>我的宝！我爱你！</h2>
+        <div class="heart"></div>
+    </div>
+
+    <script>
+        // 设定密码
+        const rightPwd = "5211";
+
+        function login() {
+            let pwd = document.getElementById("pwd").value;
+            let tip = document.getElementById("tip");
+            let loginBox = document.getElementById("login");
+            let content = document.getElementById("content");
+
+            if (pwd === rightPwd) {
+                tip.innerText = "";
+                loginBox.style.display = "none";
+                content.style.display = "block";
+            } else {
+                tip.innerText = "密码错误，请重试";
+            }
+        }
+    </script>
+</body>
+</html>
